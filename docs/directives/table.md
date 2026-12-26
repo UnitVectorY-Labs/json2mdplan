@@ -26,13 +26,20 @@ a row, and the fields listed in the plan become the columns.
 - The second row is the Markdown table separator.
 - Each subsequent row corresponds to one array item.
 - Field order in the plan determines column order.
+- If a listed field is absent from an individual array item, its cell renders as
+  empty.
+- Pipe characters (`|`) are escaped as `\|` (escaping any immediately preceding
+  backslashes as well) and line breaks (`\r\n`, `\n`, `\r`) are replaced with
+  `<br>` in both headers and cell values.
 
 ## Requirements
 
 - `path` must resolve to a JSON array.
 - Every array item must be a JSON object.
-- `fields` must not be empty.
-- Each `fields[].path` must resolve relative to each array item object.
+- `fields` must not be empty, and each `fields[].path` must not be empty.
+- Each `fields[].path` resolves relative to each array item object.
+- For a non-empty array, every listed field must exist in at least one array
+  item.
 - Each resolved field value must be a scalar JSON value.
 
 ## Validation
@@ -40,8 +47,10 @@ a row, and the fields listed in the plan become the columns.
 Validation fails when:
 
 - the directive `path` does not resolve to an array
+- `fields` is empty or contains an empty field path
 - any array item is not an object
-- a listed field does not exist in an array item
+- a listed field does not exist in any item of a non-empty array
+- a listed field fails path resolution (for example, traversing into a scalar)
 - a listed field resolves to an object or array
 
 This directive also participates in coverage validation. Each scalar field in

@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Alice",
+    "role": "Engineer"
+  },
+  {
+    "name": "Bob",
+    "city": "Seattle"
+  },
+  {
+    "name": "Charlie",
+    "role": "Manager",
+    "city": "Denver"
+  }
+]

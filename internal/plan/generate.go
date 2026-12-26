@@ -83,10 +83,14 @@ func Generate(root *jsondoc.Node) (*Plan, error) {
 				}
 			}
 
+			if len(fieldNames) == 0 {
+				return nil, fmt.Errorf("automatic plan generation requires at least one field in an array of objects")
+			}
+
 			fields := make([]Field, 0, len(fieldNames))
 			for _, name := range fieldNames {
 				fields = append(fields, Field{
-					Path:  name,
+					Path:  jsondoc.EscapeToken(name),
 					Label: name,
 				})
 			}

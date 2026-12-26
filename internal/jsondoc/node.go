@@ -3,11 +3,14 @@ package jsondoc
 import (
 	"bytes"
 	"encoding/json/jsontext"
+	"errors"
 	"fmt"
 	"io"
 	"strconv"
 	"strings"
 )
+
+var ErrFieldNotFound = errors.New("does not exist")
 
 type Kind string
 
@@ -195,7 +198,7 @@ func EncodePointer(tokens []string) string {
 
 	parts := make([]string, 0, len(tokens))
 	for _, token := range tokens {
-		parts = append(parts, escapeToken(token))
+		parts = append(parts, EscapeToken(token))
 	}
 
 	return "/" + strings.Join(parts, "/")
@@ -249,7 +252,7 @@ func navigate(node *Node, tokens []string, base []string) (*Node, []string, erro
 		case Object:
 			next, ok := current.FindField(token)
 			if !ok {
-				return nil, nil, fmt.Errorf("field %q does not exist", token)
+				return nil, nil, fmt.Errorf("field %q %w", token, ErrFieldNotFound)
 			}
 			current = next
 			abs = append(abs, token)
@@ -271,7 +274,7 @@ func navigate(node *Node, tokens []string, base []string) (*Node, []string, erro
 	return current, abs, nil
 }
 
-func escapeToken(token string) string {
+func EscapeToken(token string) string {
 	token = strings.ReplaceAll(token, "~", "~0")
 	token = strings.ReplaceAll(token, "/", "~1")
 	return token
