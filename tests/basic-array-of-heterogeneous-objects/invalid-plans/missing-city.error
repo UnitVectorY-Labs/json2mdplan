@@ -1,0 +1,4 @@
+code=missing_coverage
+directive=-1
+path=/1/city
+message=plan does not cover JSON path "/1/city"
